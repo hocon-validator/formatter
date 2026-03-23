@@ -35,6 +35,13 @@ inputs:
 runs:
   using: 'composite'
   steps:
+    - name: Install hoconfmt
+      uses: check-spelling/gh-program-downloader@prerelease
+      with:
+        repository: lzm0/hoconfmt
+        file-re: "(^|/)hoconfmt$"
+        version: "v0.1.3"
+        destination: "${{ github.workspace }}/../hoconfmt"
     - id: format
       env:
         FILES: ${{ inputs.hocon-files }}
